@@ -1,0 +1,26 @@
+{
+  "name": "fullstack-realtime-collaboration-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time collaboration platform with WebSocket communication, presence, and synchronised state",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "predev": "npm run build -w @demo/shared",
+    "dev": "concurrently -n shared,server,client -c cyan,green,magenta \"npm run dev -w @demo/shared\" \"npm run dev -w @demo/server\" \"npm run dev -w @demo/client\"",
+    "dev:server": "npm run dev -w @demo/server",
+    "dev:client": "npm run dev -w @demo/client",
+    "build": "npm run build -w @demo/shared && npm run build -w @demo/server && npm run build -w @demo/client",
+    "start": "npm run start -w @demo/server",
+    "typecheck": "npm run typecheck -w @demo/shared && npm run typecheck -w @demo/server && npm run typecheck -w @demo/client"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
